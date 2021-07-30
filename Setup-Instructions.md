@@ -36,36 +36,50 @@ rake db:seed
 bundle exec rails server
 ```
 
-# Full setup
+# Full setup (work-in-progress)
 
 All of the above, plus...
 
-1. To enable background jobs, you'll want to install and make sure you're running sidekiq.
+1. To enable background jobs (saving document revisions, linking content together, etc), you'll want to install and make sure you're running sidekiq.
 ```
 bundle exec sidekiq -C config/sidekiq.yml
 ```
 This will process all queues by default. You can also see a list of all queues in [`config/sidekiq.yml`](https://github.com/indentlabs/notebook/blob/master/config/sidekiq.yml) and run specific ones with the `-q <queue_name>` flag.
 
-2. To enable document analysis, you'll need an IBM Watson account with billing set up. Add your IBM API key to the environment variable `WATSON_API_KEY`. Billing will scale based on the number of document words analyzed.
+2. To enable document analysis, you'll need an IBM Watson account with billing set up. Add your IBM API key to the environment variable `WATSON_API_KEY`. Billing will scale based on the number of document words analyzed. You will also need sidekiq running for analysis jobs to process.
 
 3. To enable image uploads, you'll need an AWS account with S3 set up and configured for read/write access to a bucket. Provide your credentials via the following environment variables:
 ```
-AWS_REGION:                 us-east-1
-AWS_ACCESS_KEY_ID:          your-access-key-id-here
-AWS_SECRET_ACCESS_KEY:      your-secret-access-key-here
-S3_BUCKET_NAME:             your-bucket-name-here
+  AWS_REGION:                 us-east-1
+  AWS_ACCESS_KEY_ID:          your-access-key-id-here
+  AWS_SECRET_ACCESS_KEY:      your-secret-access-key-here
+  S3_BUCKET_NAME:             your-bucket-name-here
 ```
 You can specify alternative storage providers in [`config/storage.yml`](https://github.com/indentlabs/notebook/blob/master/config/storage.yml), but they may need some extra configuration to work as expected.
 
-4. To enable (redis),
+4. To enable (redis), set up an accessible redis instance and set the `REDIS_URL` environment variable to its connection string.
 
-5. To enable email sending (password resets, collaboration invites, etc),
+5. To enable email sending (password resets, collaboration invites, etc), you'll want to set up a billable SendGrid account and provide authentication information through the following environment variables:
+```
+  SENDGRID_DOMAIN:            your-sendgrid-domain
+  SENDGRID_USERNAME:          your-sendgrid-username
+  SENDGRID_PASSWORD:          your-sendgrid-password
+```
+You'll need to specify your authorized SendGrid senders in [`config/initializers/devise.rb`](https://github.com/indentlabs/notebook/blob/master/config/initializers/devise.rb) (for password resets) and each of the mailers in [`app/mailers`](https://github.com/indentlabs/notebook/tree/master/app/mailers) (for functional emails).
 
-6. To enable Paypal payments,
+6. To enable Paypal payments, you'll want to provide your Paypal API credentials in the following environment variables:
+```
+  PAYPAL_CLIENT_ID:           your-paypal-client-id
+  PAYPAL_SECRET:              your-paypal-secret-key
+```
 
-7. To enable Stripe payments,
+7. To enable Stripe payments, you'll want to provide your _live_ Stripe API credentials in the following environment variables:
+```
+  STRIPE_API_KEY:             your-stripe-secret-key
+  STRIPE_PUBLISHABLE_KEY:     your-stripe-public-key
+```
 
-8. To enable New Relic & error reporting,
+8. To enable New Relic & error reporting, provide your license key in the `NEW_RELIC_LICENSE_KEY` environment variable. You can optionally specify a log destination (such as `stdout`) in the environment variable `NEW_RELIC_LOG`.
 
 9. To enable database snapshots, recovery, and fallback,
 
@@ -79,4 +93,3 @@ You can specify alternative storage providers in [`config/storage.yml`](https://
   DB_POOL=25
   RUBY_GC_HEAP_GROWTH_FACTOR=1.03
 ```
-TBD
