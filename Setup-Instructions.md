@@ -44,10 +44,18 @@ All of the above, plus...
 ```
 bundle exec sidekiq -C config/sidekiq.yml
 ```
+This will process all queues by default. You can also see a list of all queues in [`config/sidekiq.yml`](https://github.com/indentlabs/notebook/blob/master/config/sidekiq.yml) and run specific ones with the `-q <queue_name>` flag.
 
-2. To enable document analysis,
+2. To enable document analysis, you'll need an IBM Watson account with billing set up. Add your IBM API key to the environment variable `WATSON_API_KEY`. Billing will scale based on the number of document words analyzed.
 
-3. To enable image uploads,
+3. To enable image uploads, you'll need an AWS account with S3 set up and configured for read/write access to a bucket. Provide your credentials via the following environment variables:
+```
+AWS_REGION:                 us-east-1
+AWS_ACCESS_KEY_ID:          your-access-key-id-here
+AWS_SECRET_ACCESS_KEY:      your-secret-access-key-here
+S3_BUCKET_NAME:             your-bucket-name-here
+```
+You can specify alternative storage providers in [`config/storage.yml`](https://github.com/indentlabs/notebook/blob/master/config/storage.yml), but they may need some extra configuration to work as expected.
 
 4. To enable (redis),
 
