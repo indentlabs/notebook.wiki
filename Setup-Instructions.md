@@ -40,11 +40,10 @@ bundle exec rails server
 
 All of the above, plus...
 
-1. To enable background jobs (saving document revisions, linking content together, etc), you'll want to install and make sure you're running sidekiq.
+1. To enable background jobs (saving document revisions, linking content together, etc), you'll want to install and make sure you're running sidekiq. This will process all queues by default. You can also see a list of all queues in [`config/sidekiq.yml`](https://github.com/indentlabs/notebook/blob/master/config/sidekiq.yml) and run specific ones with the `-q <queue_name>` flag.
 ```
 bundle exec sidekiq -C config/sidekiq.yml
 ```
-This will process all queues by default. You can also see a list of all queues in [`config/sidekiq.yml`](https://github.com/indentlabs/notebook/blob/master/config/sidekiq.yml) and run specific ones with the `-q <queue_name>` flag.
 
 2. To enable document analysis, you'll need an IBM Watson account with billing set up. Add your IBM API key to the environment variable `WATSON_API_KEY`. Billing will scale based on the number of document words analyzed. You will also need sidekiq running for analysis jobs to process.
 
