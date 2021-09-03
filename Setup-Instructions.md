@@ -7,6 +7,8 @@ Notebook.ai is a complex platform that's built to be somewhat modular, allowing 
 
 1. Make sure you have Ruby installed. Make sure your Ruby version matches the version specified in [`.ruby-version`](https://github.com/indentlabs/notebook/blob/master/.ruby-version).
 
+    Tip: Using a Ruby version manager [like RVM](https://rvm.io/) makes it easy to install, manage, and flip between specific Ruby versions.
+
 2. Install the necessary native libraries for your system. These are the libraries I use on Ubuntu; you may use a different package manager or have different package names on other systems.
 ```
 sudo apt install imagemagick libmagickwand-dev libpq-dev
