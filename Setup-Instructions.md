@@ -14,12 +14,13 @@ Notebook.ai is a complex platform that's built to be somewhat modular, allowing 
 sudo apt install imagemagick libmagickwand-dev libpq-dev
 ```
 
-3. Clone the [`notebook`](https://github.com/indentlabs/notebook) repo
+3. Clone the [`notebook`](https://github.com/indentlabs/notebook) repo and then `cd` into it.
 ```
 git clone git@github.com:indentlabs/notebook.git
+cd notebook
 ```
 
-4. Install the gems
+4. Install the gems. This will also install Rails.
 ```
 bundle install
 ```
