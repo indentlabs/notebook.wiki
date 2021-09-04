@@ -36,7 +36,13 @@ rake data_migrations:create_default_billing_plans
 rake db:seed
 ```
 
-7. You can now run the server with the following command:
+7. Build and prepare Javascript assets. The `webpack-dev-server` will continue to run and automatically recompile your assets as you change them.
+```
+yarn install
+./bin/webpack-dev-server
+```
+
+8. You can now run the server with the following command (in another terminal, if you leave `webpack-dev-server` running):
 ```
 bundle exec rails server
 ```
