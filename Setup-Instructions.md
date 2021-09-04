@@ -25,7 +25,9 @@ cd notebook
 bundle install
 ```
 
-5. Create and prepare your database
+5. [Placeholder for manually installing/configuring Postgres once we've switched from SQLite in dev environments]
+
+6. Create and prepare your database
 ```
 rake db:create
 rake db:migrate
@@ -34,7 +36,7 @@ rake data_migrations:create_default_billing_plans
 rake db:seed
 ```
 
-6. You can now run the server with the following command:
+7. You can now run the server with the following command:
 ```
 bundle exec rails server
 ```
