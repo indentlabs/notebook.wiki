@@ -11,7 +11,7 @@ Notebook.ai is a complex platform that's built to be somewhat modular, allowing 
 
 2. Install the necessary native libraries for your system. These are the libraries I use on Ubuntu; you may use a different package manager or have different package names on other systems.
 ```
-sudo apt install imagemagick libmagickwand-dev libpq-dev
+sudo apt install imagemagick libmagickwand-dev libpq-dev libsqlite3-dev
 ```
 
 3. Clone the [`notebook`](https://github.com/indentlabs/notebook) repo and then `cd` into it.
