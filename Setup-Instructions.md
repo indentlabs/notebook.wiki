@@ -1,7 +1,7 @@
 Notebook.ai is a complex platform that's built to be somewhat modular, allowing you to set up just the features you want to use. For these setup instructions, I'll break down the setup into two separate paths:
 
 * Minimal setup (no third-party integrations, just Notebook.ai running locally)
-* Full setup (all integrations and configuration, to match https://www.notebook.ai)
+* Full setup (all integrations and configuration to match https://www.notebook.ai)
 
 # Minimal setup
 
@@ -21,12 +21,12 @@ git clone git@github.com:indentlabs/notebook.git
 cd notebook
 ```
 
-4. Install the gems. This will also install Rails.
+4. Install the required gems. This will also install Rails.
 ```
 bundle install
 ```
 
-5. [Placeholder for manually installing/configuring Postgres once we've switched from SQLite in dev environments]
+5. By default, Notebook.ai uses SQLite for development environments and Postgresql for production environments. If you wish to use a different database for your desired environment, this is the step where you would install it. You can configure the app to use it in [config/database.yml](https://github.com/indentlabs/notebook/blob/master/config/database.yml).
 
 6. Create and prepare your database
 ```
@@ -37,11 +37,13 @@ rake data_migrations:create_default_billing_plans
 rake db:seed
 ```
 
-7. Build and prepare Javascript assets. The `webpack-dev-server` will continue to run and automatically recompile your assets as you change them.
+7. Build and prepare Javascript assets with `yarn`. The `webpack-dev-server` will continue to run and automatically recompile your assets as you change them.
 ```
 yarn install
 ./bin/webpack-dev-server
 ```
+
+    Tip: If you run into any issues with `yarn`, make sure you have the latest `nodejs` and `npm` installed. [This SO answer](https://stackoverflow.com/a/70633279) also helps me with permission issues on an OOTB install on Ubuntu.
 
 8. You can now run the server with the following command (in another terminal, if you leave `webpack-dev-server` running):
 ```
