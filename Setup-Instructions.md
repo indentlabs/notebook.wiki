@@ -43,9 +43,15 @@ yarn install
 ./bin/webpack-dev-server
 ```
 
-    Tip: If you run into any issues with `yarn`, make sure you have the latest `nodejs` and `npm` installed. [This SO answer](https://stackoverflow.com/a/70633279) also helps me with permission issues on an OOTB install on Ubuntu.
+Tip: If you run into any issues with `yarn`, make sure you have the latest `nodejs` and `npm` installed. [This SO answer](https://stackoverflow.com/a/70633279) also helps me with permission issues on an OOTB install on Ubuntu.
 
-8. You can now run the server with the following command (in another terminal, if you leave `webpack-dev-server` running):
+8. You also want to make sure you're running a redis server, so Notebook.ai can queue and complete tasks in the background.
+
+```
+sudo apt-get install redis
+```
+
+9. You can now run the server with the following command (in another terminal, if you leave `webpack-dev-server` running):
 ```
 bundle exec rails server
 ```
@@ -82,7 +88,7 @@ bundle exec sidekiq -C config/sidekiq.yml
 ```
 You can specify alternative storage providers in [`config/storage.yml`](https://github.com/indentlabs/notebook/blob/master/config/storage.yml), but they may need some extra configuration to work as expected.
 
-6. To enable (redis), set up an accessible redis instance and set the `REDIS_URL` environment variable to its connection string.
+6. To configure redis, set up an accessible redis instance and set the `REDIS_URL` environment variable to its connection string.
 
 7. To enable email sending (password resets, collaboration invites, etc), you'll want to set up a billable SendGrid account and provide authentication information through the following environment variables:
 ```
